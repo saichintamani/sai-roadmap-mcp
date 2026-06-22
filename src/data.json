@@ -1,0 +1,50 @@
+{
+  "profile": {
+    "name": "Sai Chintamani",
+    "role": "AI Engineering Student",
+    "education": "B.Tech AI Engineering, GHRCE Nagpur (2nd Year)",
+    "location": "Nagpur, Maharashtra, India",
+    "linkedin": "https://www.linkedin.com/in/sai-chintamani-a87b5b315"
+  },
+  "certifications": [
+    { "name": "Introduction to AI and Machine Learning on Google Cloud", "issuer": "Google Cloud Skills Boost", "issued": "Jun 2025", "skills": ["Google Cloud Platform (GCP)", "Artificial Intelligence (AI)", "Machine Learning"] },
+    { "name": "Generative AI for Business with Microsoft Azure OpenAI", "issuer": "Great Learning", "issued": "May 2024", "skills": ["Generative AI", "Large Language Models (LLM)"] },
+    { "name": "Introduction to AI & Machine Learning", "issuer": "Microsoft India", "issued": "May 2024", "skills": ["Artificial Intelligence (AI)", "Machine Learning"] },
+    { "name": "Cygnus 2025 Hackathon", "issuer": "IEEE Computer Society", "issued": "Nov 2025", "skills": ["Web Development", "Artificial Intelligence (AI)"] },
+    { "name": "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate", "issuer": "Oracle", "issued": "Oct 2025", "skills": ["Oracle Analytics Cloud (OAC)", "Cloud Computing", "AI Foundations"], "verified": true },
+    { "name": "SQL Course Certification", "issuer": "Intellipaat", "issued": "Mar 2026", "credentialId": "31679-913167-374099", "skills": ["SQL", "Database Management System (DBMS)"], "verified": true },
+    { "name": "Talk To Code: MCP Agentverse", "issuer": "IEEE Computational Intelligence Society", "issued": "Aug 2025", "skills": ["Web Services API", "Problem Solving", "Git & GitHub", "Chatbots"] },
+    { "name": "5-Day AI Agents: Intensive Vibe Coding Course", "issuer": "Google / Kaggle", "issued": "2026", "skills": ["AI Agents", "Vibe Coding"] },
+    { "name": "Python 3.4.3 Training", "issuer": "Spoken Tutorial, IIT Bombay (EduPyramids)", "issued": "15 Nov 2025", "score": "90.1%", "credits": 4, "skills": ["Python"] },
+    { "name": "Python for Machine Learning Training", "issuer": "Spoken Tutorial, IIT Bombay (EduPyramids)", "issued": "01 Jun 2026", "score": "94.00%", "credits": 2, "skills": ["Python", "Machine Learning"] }
+  ],
+  "projects": [
+    {
+      "name": "MediReach AI",
+      "description": "Multi-agent rural healthcare assistant for the 'Agents for Good' track. Four coordinated agents: Locator, First-Aid, Medicine, and Scheme.",
+      "stack": ["React", "Next.js", "Gemini", "Antigravity IDE"],
+      "status": "Capstone project, actively developed"
+    },
+    {
+      "name": "PrepMind AI",
+      "description": "EdTech SaaS for Indian engineering students' placement prep. Full-stack with auth, payments, and AI-assisted practice.",
+      "stack": ["React/Vite", "FastAPI", "Supabase", "Clerk", "Razorpay", "n8n", "GPT-4o"],
+      "status": "In active development"
+    },
+    {
+      "name": "OREO Landing Page",
+      "description": "Premium single-page brand landing site with custom cursor, scroll-reveal animations, 12-flavor catalog with live filtering, and cart UI.",
+      "stack": ["Vanilla JS", "CSS3 Animation", "HTML5"],
+      "status": "Complete"
+    }
+  ],
+  "roadmap": {
+    "title": "Sai's 2026 AI Engineering Roadmap",
+    "quarters": [
+      { "period": "Q1", "focus": ["Math for ML & Hands-On ML", "SQL & Data Preprocessing"] },
+      { "period": "Q2", "focus": ["Deep Learning & NLP Foundations", "MediReach AI Build"] },
+      { "period": "Q3", "focus": ["AI Engineering & LLM Systems", "PrepMind AI MVP"] },
+      { "period": "Q4", "focus": ["ML Systems Design", "Agentic IDEs & MCP Protocols"] }
+    ]
+  }
+}

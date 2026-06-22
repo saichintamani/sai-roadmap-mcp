@@ -1,0 +1,24 @@
+{
+  "name": "sai-roadmap-mcp",
+  "version": "2.0.0",
+  "description": "MCP server exposing Sai Chintamani's certifications, projects, and AI engineering roadmap as tools -- including a from-scratch semantic search engine built on TF-IDF + truncated SVD (Latent Semantic Analysis), trained in NumPy with no pretrained models or external ML APIs.",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "sai-roadmap-mcp": "src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "train": "python3 src/ml/train.py",
+    "evaluate": "python3 src/ml/evaluate.py"
+  },
+  "keywords": ["mcp", "model-context-protocol", "ai-engineering", "portfolio", "semantic-search", "lsa", "svd"],
+  "author": "Sai Chintamani",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.4.3"
+  }
+}
+
+
