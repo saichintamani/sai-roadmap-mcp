@@ -1,6 +1,111 @@
-# sai-roadmap-mcp
+<div align="center">
+  <!-- Customized High-Tech AI Logo -->
+  <img src="public/logo.png" alt="SAI Roadmap MCP Logo" width="220" height="220" style="border-radius: 20%; filter: drop-shadow(0 0 25px rgba(0, 255, 255, 0.6));" />
+  
+  <br />
+  
+  # 🚀 SAI Roadmap MCP
 
-An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server exposing my certifications, projects, and AI engineering roadmap as callable tools — including a **semantic search engine built entirely from scratch**: no pretrained models, no external embedding API, no high-level ML framework.
+  **An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server exposing my certifications, projects, and AI engineering roadmap as callable tools — including a semantic search engine built entirely from scratch.**
+
+</div>
+
+---
+
+## 💻 Core Technologies & Animated Architecture
+<div align="center">
+  <img src="https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white" />
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" />
+  <img src="https://img.shields.io/badge/Model_Context_Protocol-6B21A8?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik00IDEwaDEyIi8+PHBhdGggZD0iTTQgMTRoOSIvPjxwb2x5Z29uIHBvaW50cz0iMyAzIDEwIDEwIDMgMTcgMyAzIi8+PC9zdmc+&logoColor=white" />
+  <img src="https://img.shields.io/badge/Claude_Desktop-D97757?style=for-the-badge&logo=anthropic&logoColor=white" />
+</div>
+
+<br/>
+
+### 🌐 1. High-Level Ecosystem (MCP Server Topology)
+```mermaid
+graph TB
+    %% Core Styling with High-Contrast Cyber Theme
+    classDef client fill:#0f172a,stroke:#38bdf8,stroke-width:3px,color:#fff,stroke-dasharray: 5 5
+    classDef server fill:#1e1b4b,stroke:#a855f7,stroke-width:3px,color:#fff
+    classDef python fill:#064e3b,stroke:#34d399,stroke-width:3px,color:#fff
+    classDef data fill:#451a03,stroke:#fbbf24,stroke-width:3px,color:#fff
+    
+    %% Clients
+    subgraph Clients [MCP Clients]
+        ClaudeDesk[Claude Desktop App]:::client
+        ClaudeCode[Claude Code CLI]:::client
+    end
+    
+    %% Node Server
+    subgraph NodeServer [Node.js MCP Server]
+        StdioTransport((stdio / JSON-RPC 2.0)):::server
+        ToolRouter{Tool Router}:::server
+        ProfileTool[get_profile]:::server
+        CertTool[get_certifications]:::server
+        ProjTool[get_projects]:::server
+        RoadmapTool[get_roadmap]:::server
+        SearchTool[semantic_search]:::server
+    end
+    
+    %% Python Backend
+    subgraph PythonEngine [Python ML Subprocess]
+        QueryParser[LSA Query Parser]:::python
+        LSAWeights[(lsa_model.npz)]:::data
+        MergeSet[(Bigram Merge Set)]:::data
+        PortfolioData[(data.json)]:::data
+    end
+    
+    %% Flow Mapping
+    Clients == "stdio (JSON-RPC)" ==> StdioTransport
+    StdioTransport --> ToolRouter
+    
+    ToolRouter --> ProfileTool
+    ToolRouter --> CertTool
+    ToolRouter --> ProjTool
+    ToolRouter --> RoadmapTool
+    ToolRouter ==> SearchTool
+    
+    SearchTool -.->|Spawns Child Process| PythonEngine
+    
+    QueryParser <--> LSAWeights
+    QueryParser <--> MergeSet
+    QueryParser <--> PortfolioData
+```
+
+### ⚡ 2. Animated Interaction Sequence (Semantic Search ML Pipeline)
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as User Query (MCP Client)
+    participant N as Node.js Server
+    participant P as Python LSA Engine (query.py)
+    participant C as Corpus Builder
+    participant M as Truncated SVD Math
+    
+    Note over C, M: Build Time (npm run train)
+    C->>C: Extract 51 Sentences from Portfolio
+    C->>C: Calculate PMI & Merge Bigrams (min_count=3)
+    C->>M: Apply Explicit TF-IDF Weighting
+    M->>M: Compute numpy.linalg.svd (Truncated)
+    M-->>C: Save lsa_model.npz & Bigrams
+    
+    Note over U, P: Runtime Execution
+    U->>N: Call `semantic_search`
+    activate N
+    N->>P: Spawn process with query args
+    activate P
+    P->>P: Apply identical Bigram merges to query
+    P->>P: Project Query into Latent Space
+    P->>P: Compute Cosine Similarity vs Corpus
+    P-->>N: Return JSON matching documents
+    deactivate P
+    N-->>U: Return Formatted Result to Claude
+    deactivate N
+```
+
+---
 
 Built on the official [`@modelcontextprotocol/sdk`](https://github.com/modelcontextprotocol/typescript-sdk) (v1.29.0), stdio transport, with a Python/NumPy subprocess powering the ML tool.
 
